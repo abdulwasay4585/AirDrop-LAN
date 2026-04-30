@@ -85,7 +85,7 @@ function App() {
     };
   }, [socket]);
 
-  const onQrPaired = (peerSocketId: string) => {
+  const onQrPaired = useCallback((peerSocketId: string) => {
     console.log('[QR] Paired with socket:', peerSocketId);
     // Establish a tunnel connection with the scanned peer
     if (socket) {
@@ -96,7 +96,21 @@ function App() {
     setPairingMode(null);
     setToastMessage({ title: 'QR Paired', message: 'Connecting to scanned device...', type: 'info' });
     setTimeout(() => setToastMessage(null), 4000);
-  };
+  }, [socket, peers]);
+
+  // Handle native camera QR scans via URL parameters
+  useEffect(() => {
+    if (socket && peers.length > 0) { // Wait for socket and basic init
+      const params = new URLSearchParams(window.location.search);
+      const pairSocketId = params.get('pair');
+      if (pairSocketId) {
+        // Clear the URL so we don't try to re-pair on reload
+        window.history.replaceState({}, document.title, window.location.pathname);
+        // Add a slight delay to ensure socket is fully ready and peer list is somewhat populated
+        setTimeout(() => onQrPaired(pairSocketId), 500);
+      }
+    }
+  }, [socket, peers.length > 0, onQrPaired]);
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();

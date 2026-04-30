@@ -18,9 +18,9 @@ export const QrPairingModal: React.FC<QrPairingModalProps> = ({ mode, socketId, 
    const canvasRef = useRef<HTMLCanvasElement>(null);
    const scanLoopRef = useRef(true);
 
-   // QR payload is simply the socket ID + device name
+   // QR payload is a URL so native cameras can open it
    const qrPayload = mode === 'share' && socketId 
-     ? JSON.stringify({ type: 'p2p-pair', socketId, deviceName: deviceName || 'Unknown Device', ts: Date.now() })
+     ? `${window.location.origin}/?pair=${socketId}&device=${encodeURIComponent(deviceName || 'Unknown Device')}&ts=${Date.now()}`
      : null;
 
    useEffect(() => {
@@ -61,16 +61,32 @@ export const QrPairingModal: React.FC<QrPairingModalProps> = ({ mode, socketId, 
                const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'dontInvert' });
                if (code) {
                    try {
-                       const payload = JSON.parse(code.data);
-                       if (payload.type === 'p2p-pair' && payload.socketId) {
+                       let payloadSocketId: string | null = null;
+                       let payloadTs: number | null = null;
+
+                       // Try to parse as URL (new format)
+                       try {
+                           const url = new URL(code.data);
+                           payloadSocketId = url.searchParams.get('pair');
+                           payloadTs = url.searchParams.get('ts') ? parseInt(url.searchParams.get('ts') as string) : null;
+                       } catch(e) {
+                           // Fallback for old JSON format
+                           const payload = JSON.parse(code.data);
+                           if (payload.type === 'p2p-pair') {
+                               payloadSocketId = payload.socketId;
+                               payloadTs = payload.ts;
+                           }
+                       }
+
+                       if (payloadSocketId) {
                           // Check if QR is not too old (5 minutes max)
-                          if (payload.ts && Date.now() - payload.ts > 5 * 60 * 1000) {
+                          if (payloadTs && Date.now() - payloadTs > 5 * 60 * 1000) {
                             setError('QR code has expired. Please generate a new one.');
                             return;
                           }
                           setScanned(true);
                           scanLoopRef.current = false;
-                          onPaired?.(payload.socketId);
+                          onPaired?.(payloadSocketId);
                           return; 
                        }
                    } catch {

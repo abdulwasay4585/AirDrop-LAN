@@ -18,7 +18,7 @@ export const PeerList: React.FC<PeerListProps> = ({ peers, isLoading, onPeerSele
     return (
       <div className="flex flex-col items-center justify-center p-8 text-center animate-pulse">
          <Wifi className="w-12 h-12 text-blue-100 dark:text-indigo-900/50 mb-4" />
-         <p className="text-muted-l dark:text-muted font-medium tracking-wide text-sm">Discovering Local LAN Peers...</p>
+         <p className="text-muted-l dark:text-muted font-medium tracking-wide text-sm">Looking for nearby devices...</p>
       </div>
     );
   }
@@ -88,7 +88,7 @@ export const PeerList: React.FC<PeerListProps> = ({ peers, isLoading, onPeerSele
             </span>
              <span className="flex items-center gap-2">
                <Wifi className="w-3.5 h-3.5 text-muted dark:text-muted-l" aria-label="Signal Strength" />
-               Secure Sync Link
+               Signal: Excellent
             </span>
           </div>
           
@@ -97,7 +97,7 @@ export const PeerList: React.FC<PeerListProps> = ({ peers, isLoading, onPeerSele
              onClick={(e) => { e.stopPropagation(); handleConnect(peer); }}
              aria-busy={pendingPeerSocketId === peer.socketId}
           >
-            {pendingPeerSocketId === peer.socketId ? <><Wifi className="w-4 h-4 animate-ping absolute" /><span className="opacity-0">Wait</span>Waiting for Accept...</> : activePeerSocketId === peer.socketId ? 'Secure Tunnel Active' : 'Initiate Secure Tunnel'}
+            {pendingPeerSocketId === peer.socketId ? <><Wifi className="w-4 h-4 animate-ping absolute" /><span className="opacity-0">Wait</span>Asking to connect...</> : activePeerSocketId === peer.socketId ? 'Connected' : 'Connect'}
           </button>
         </div>
       ))}

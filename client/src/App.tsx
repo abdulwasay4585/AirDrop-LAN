@@ -170,14 +170,14 @@ function App() {
            onClick={() => setPairingMode('share')}
            className="hidden lg:flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-muted-l dark:text-muted bg-surface-l dark:bg-surface border border-border-l dark:border-border-d hover:border-teal-200 dark:hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50 dark:hover:bg-surface/50 rounded-xl transition-all shadow-sm group"
           >
-            <QrCode className="w-4 h-4 group-hover:scale-110 transition-transform" /> Optical Share
+            <QrCode className="w-4 h-4 group-hover:scale-110 transition-transform" /> Share via QR
           </button>
           
           <button 
            onClick={() => setPairingMode('scan')}
            className="flex items-center gap-2 px-3 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-bold bg-deep-navy dark:bg-teal-600 text-foreground hover:bg-teal-600 dark:hover:bg-teal-500 hover:-translate-y-0.5 rounded-xl shadow-lg shadow-slate-200 dark:shadow-teal-d900/40 transition-all duration-300 active:scale-95 group"
           >
-            <MonitorDown className="w-4 h-4 md:w-5 md:h-5 group-hover:animate-pulse" /> <span className="hidden sm:inline">Scan Device</span>
+            <MonitorDown className="w-4 h-4 md:w-5 md:h-5 group-hover:animate-pulse" /> <span className="hidden sm:inline">Scan QR</span>
           </button>
         </div>
       </nav>
@@ -191,11 +191,11 @@ function App() {
                 <div className="bg-surface-l dark:bg-deep-navy/50 rounded-2xl md:rounded-3xl shadow-xl dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-border-l dark:border-border-d/80 focus-within:ring-2 overflow-hidden transition-all duration-300 hover:shadow-2xl">
                     <div className="border-b border-border-l dark:border-border-d/80 bg-surface-l/50 dark:bg-deep-navy/80 p-4 md:p-5 px-5 md:px-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
                         <h2 className="font-bold text-foreground-l dark:text-foreground flex items-center gap-2.5 text-base md:text-lg">
-                           <Network className="w-5 h-5 text-teal-500 dark:text-teal-400" /> Active Local Peers
+                           <Network className="w-5 h-5 text-teal-500 dark:text-teal-400" /> Devices Nearby
                         </h2>
                         <div className="flex bg-raised-l/80 dark:bg-surface/80 p-1.5 rounded-xl border border-border-l/50 dark:border-border-d">
-                           <button onClick={() => setActiveTab('lan')} className={`px-3 md:px-4 py-1.5 text-[10px] md:text-xs tracking-wide font-bold rounded-lg transition-all duration-300 ${activeTab === 'lan' ? 'bg-surface-l dark:bg-base-black shadow-sm text-teal-600 dark:text-teal-400 scale-105' : 'text-muted dark:text-muted-l hover:text-muted-l dark:hover:text-muted'}`}>LAN Mode</button>
-                           <button onClick={() => setActiveTab('optical')} className={`px-3 md:px-4 py-1.5 text-[10px] md:text-xs tracking-wide font-bold rounded-lg transition-all duration-300 ${activeTab === 'optical' ? 'bg-surface-l dark:bg-base-black shadow-sm text-teal-600 dark:text-teal-400 scale-105' : 'text-muted dark:text-muted-l hover:text-muted-l dark:hover:text-muted'}`}>Optical Handshakes</button>
+                           <button onClick={() => setActiveTab('lan')} className={`px-3 md:px-4 py-1.5 text-[10px] md:text-xs tracking-wide font-bold rounded-lg transition-all duration-300 ${activeTab === 'lan' ? 'bg-surface-l dark:bg-base-black shadow-sm text-teal-600 dark:text-teal-400 scale-105' : 'text-muted dark:text-muted-l hover:text-muted-l dark:hover:text-muted'}`}>Auto Discover</button>
+                           <button onClick={() => setActiveTab('optical')} className={`px-3 md:px-4 py-1.5 text-[10px] md:text-xs tracking-wide font-bold rounded-lg transition-all duration-300 ${activeTab === 'optical' ? 'bg-surface-l dark:bg-base-black shadow-sm text-teal-600 dark:text-teal-400 scale-105' : 'text-muted dark:text-muted-l hover:text-muted-l dark:hover:text-muted'}`}>QR Code Link</button>
                         </div>
                     </div>
                     
@@ -205,8 +205,8 @@ function App() {
                                 <div className="bg-signal-50 dark:bg-signal-500/10 text-signal-500 dark:text-signal-400 p-5 rounded-3xl mb-6 shadow-inner ring-1 ring-emerald-100 dark:ring-emerald-500/20">
                                   <QrCode className="w-12 h-12" />
                                 </div>
-                                <h3 className="text-xl font-bold text-foreground-l dark:text-foreground mb-3">Physical Secure Bridges</h3>
-                                <p className="text-muted-l dark:text-muted leading-relaxed font-medium">Optical limits avoid complex LAN discovery natively enforcing physical proximity via HMAC arrays.</p>
+                                <h3 className="text-xl font-bold text-foreground-l dark:text-foreground mb-3">Connect with QR Code</h3>
+                                <p className="text-muted-l dark:text-muted leading-relaxed font-medium">Link your devices quickly by scanning a QR code for instant, private file sharing.</p>
                             </div>
                         ) : (
                            <div className="w-full h-full">
@@ -230,7 +230,7 @@ function App() {
                 <div className="bg-surface-l dark:bg-deep-navy/50 rounded-2xl md:rounded-3xl shadow-xl dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-border-l dark:border-border-d/80 flex flex-col flex-1 overflow-hidden transition-all duration-300 hover:shadow-2xl">
                     <div className="border-b border-border-l dark:border-border-d/80 p-4 md:p-5 px-5 md:px-8 bg-surface-l/50 dark:bg-deep-navy/80">
                         <h2 className="font-bold text-foreground-l dark:text-foreground flex items-center gap-2.5 text-base md:text-lg">
-                           <Send className="w-5 h-5 text-signal-500 dark:text-signal-400" /> Transfer Queues
+                           <Send className="w-5 h-5 text-signal-500 dark:text-signal-400" /> Transfers
                         </h2>
                     </div>
                     <div className="p-4 md:p-6 flex-1 flex flex-col">
@@ -304,11 +304,11 @@ function App() {
                           </div>
                         )}
                         
-                        {/* Real-time Transfer Queues bound securely to WebRTC limits */}
+                        {/* Real-time Transfer Queues */}
                         <div className="flex-1 overflow-y-auto w-full flex flex-col gap-3">
                             {queuedFiles.length === 0 && stagedFiles.length === 0 && incomingTransfers.length === 0 ? (
                                <p className="text-sm font-medium text-muted dark:text-muted-l text-center mt-6">
-                                  No active WebRTC DataChannels mapping files
+                                  No files being sent or received right now.
                                </p>
                             ) : (
                                <>
@@ -384,7 +384,7 @@ function App() {
         </div>
       )}
 
-      {/* Interactive Handshake Request Toast */}
+      {/* Interactive Connection Request Toast */}
       {incomingRequest && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:bottom-auto md:left-auto md:top-20 md:right-4 md:translate-x-0 z-50 animate-in fade-in slide-in-from-bottom-5 md:slide-in-from-top-5 duration-300">
           <div className="bg-surface-l dark:bg-surface border-2 border-teal-500/20 shadow-[0_20px_50px_rgba(99,102,241,0.2)] rounded-2xl p-5 w-[340px] flex flex-col gap-4">
@@ -393,7 +393,7 @@ function App() {
                  <Network className="w-6 h-6 animate-pulse" />
                </div>
                <div className="pt-0.5">
-                 <h4 className="font-bold text-foreground-l dark:text-foreground text-[15px] leading-tight">Incoming Request</h4>
+                 <h4 className="font-bold text-foreground-l dark:text-foreground text-[15px] leading-tight">Connection Request</h4>
                  <p className="text-muted-l dark:text-muted text-xs mt-1 font-medium">{incomingRequest.sourceDevice} wants to connect</p>
                </div>
              </div>

@@ -110,12 +110,12 @@ export const QrPairingModal: React.FC<QrPairingModalProps> = ({ mode, socketId, 
                </button>
 
                <h2 className="text-xl font-bold mb-1 text-foreground-l dark:text-foreground pr-8">
-                 {mode === 'share' ? 'Share Connection' : 'Scan to Connect'}
+                 {mode === 'share' ? 'Share QR Code' : 'Scan to Connect'}
                </h2>
                <p className="text-xs text-muted-l dark:text-muted mb-4">
                  {mode === 'share' 
                    ? 'Show this QR code to the other device to connect instantly' 
-                   : 'Point your camera at the QR code on the other device'}
+                   : 'Point your camera at the other device\'s screen'}
                </p>
                
                {error && <div className="text-amber-warn dark:text-amber-warn bg-amber-warn-l dark:bg-amber-warn/10 p-3 rounded-lg text-sm mb-4 border border-amber-warn-l dark:border-amber-warn/20">{error}</div>}

@@ -131,7 +131,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-base-black text-foreground-l dark:text-foreground font-sans selection:bg-blue-200 dark:selection:bg-teal-500 transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-base-black text-foreground-l dark:text-foreground font-sans selection:bg-blue-200 dark:selection:bg-teal-500 transition-colors duration-300">
       
       {/* Premium Header */}
       <nav className="glass-panel sticky top-0 z-30 px-4 md:px-8 py-4 flex items-center justify-between shadow-sm dark:shadow-slate-900/50">

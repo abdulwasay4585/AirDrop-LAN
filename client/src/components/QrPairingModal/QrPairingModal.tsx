@@ -99,39 +99,39 @@ export const QrPairingModal: React.FC<QrPairingModalProps> = ({ mode, socketId, 
    };
 
    return (
-       <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-           <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl p-6 max-w-sm w-full font-sans border border-slate-100 dark:border-slate-800 relative animate-in fade-in zoom-in-95 duration-200">
+       <div className="fixed inset-0 bg-deep-navy/40 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+           <div className="bg-surface-l dark:bg-deep-navy rounded-2xl shadow-2xl p-6 max-w-sm w-full font-sans border border-border-l dark:border-border-d relative animate-in fade-in zoom-in-95 duration-200">
                <button 
                   onClick={onCancel}
-                  className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                  className="absolute top-4 right-4 p-1.5 text-muted hover:text-muted-l dark:hover:text-muted hover:bg-raised-l dark:hover:bg-surface rounded-lg transition-colors cursor-pointer"
                   aria-label="Close modal"
                >
                   <X className="w-5 h-5" />
                </button>
 
-               <h2 className="text-xl font-bold mb-1 text-slate-800 dark:text-slate-100 pr-8">
+               <h2 className="text-xl font-bold mb-1 text-foreground-l dark:text-foreground pr-8">
                  {mode === 'share' ? 'Share Connection' : 'Scan to Connect'}
                </h2>
-               <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+               <p className="text-xs text-muted-l dark:text-muted mb-4">
                  {mode === 'share' 
                    ? 'Show this QR code to the other device to connect instantly' 
                    : 'Point your camera at the QR code on the other device'}
                </p>
                
-               {error && <div className="text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-500/10 p-3 rounded-lg text-sm mb-4 border border-red-100 dark:border-red-500/20">{error}</div>}
+               {error && <div className="text-amber-warn dark:text-amber-warn bg-amber-warn-l dark:bg-amber-warn/10 p-3 rounded-lg text-sm mb-4 border border-amber-warn-l dark:border-amber-warn/20">{error}</div>}
 
                {mode === 'share' && (
                    <div className="flex flex-col items-center gap-4">
-                     <div className="border-4 border-dashed border-slate-200 dark:border-slate-700/50 p-6 rounded-xl bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center">
+                     <div className="border-4 border-dashed border-border-l dark:border-border-d/50 p-6 rounded-xl bg-page-white dark:bg-surface/50 flex items-center justify-center">
                        {qrPayload ? (
-                           <div className="p-3 bg-white rounded-xl shadow-sm">
+                           <div className="p-3 bg-surface-l rounded-xl shadow-sm">
                              <QRCodeSVG value={qrPayload} size={200} level="H" includeMargin />
                            </div>
                        ) : (
-                           <div className="text-slate-400 dark:text-slate-500 font-medium animate-pulse p-8">Generating QR Code...</div>
+                           <div className="text-muted dark:text-muted-l font-medium animate-pulse p-8">Generating QR Code...</div>
                        )}
                      </div>
-                     <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+                     <div className="flex items-center gap-2 text-xs text-muted dark:text-muted-l">
                        <QrCode size={14} />
                        <span>Scan this with another device's camera</span>
                      </div>
@@ -147,18 +147,18 @@ export const QrPairingModal: React.FC<QrPairingModalProps> = ({ mode, socketId, 
                          <div className="absolute inset-[15%] border-2 border-white/70 shadow-[0_0_0_4000px_rgba(0,0,0,0.4)] border-dashed rounded-xl" />
                          {/* Animated scan line */}
                          <div className="absolute inset-[15%] flex items-center justify-center">
-                           <ScanLine className="w-8 h-8 text-emerald-400 animate-pulse" />
+                           <ScanLine className="w-8 h-8 text-signal-400 animate-pulse" />
                          </div>
                      </div>
                      {scanned && (
-                       <div className="text-emerald-500 font-bold text-sm animate-in fade-in">
+                       <div className="text-signal-500 font-bold text-sm animate-in fade-in">
                          ✓ QR Code scanned — connecting...
                        </div>
                      )}
                    </div>
                )}
 
-               <button onClick={onCancel} className="mt-5 w-full py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shadow-sm cursor-pointer">
+               <button onClick={onCancel} className="mt-5 w-full py-2.5 bg-raised-l dark:bg-surface text-foreground-l dark:text-muted font-bold rounded-xl hover:bg-slate-200 dark:hover:bg-raised transition-colors shadow-sm cursor-pointer">
                    {mode === 'scan' ? 'Cancel Scan' : 'Close'}
                </button>
            </div>

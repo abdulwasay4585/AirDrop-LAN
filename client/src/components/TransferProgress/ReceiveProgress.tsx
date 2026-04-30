@@ -74,15 +74,15 @@ export const ReceiveProgress: React.FC<ReceiveProgressProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/50 rounded-2xl shadow-sm p-5 w-full flex flex-col gap-3 group transition-all hover:shadow-md hover:border-indigo-100 dark:hover:border-indigo-900/50">
+    <div className="bg-surface-l dark:bg-surface/80 border border-border-l dark:border-border-d/50 rounded-2xl shadow-sm p-5 w-full flex flex-col gap-3 group transition-all hover:shadow-md hover:border-teal-100 dark:hover:border-indigo-900/50">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3 overflow-hidden">
-           <div className={`p-2 rounded-xl shrink-0 ${isFinished ? 'bg-emerald-50 dark:bg-emerald-900/50 text-emerald-500 dark:text-emerald-400' : isAborted ? 'bg-red-50 dark:bg-red-900/50 text-red-400' : 'bg-cyan-50 dark:bg-cyan-900/50 text-cyan-500 dark:text-cyan-400'}`}>
+           <div className={`p-2 rounded-xl shrink-0 ${isFinished ? 'bg-signal-50 dark:bg-signal-d800/50 text-signal-500 dark:text-signal-400' : isAborted ? 'bg-amber-warn-l dark:bg-amber-warn/50 text-amber-warn' : 'bg-teal-50 dark:bg-teal-d900/50 text-teal-500 dark:text-teal-400'}`}>
              {isFinished ? <CheckCircle size={20} /> : <Download size={20} />}
            </div>
            <div className="flex flex-col truncate">
-              <span className="font-bold text-sm text-slate-800 dark:text-slate-100 truncate" title={fileName}>{fileName}</span>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{(totalBytes / (1024 * 1024)).toFixed(2)} MB</span>
+              <span className="font-bold text-sm text-foreground-l dark:text-foreground truncate" title={fileName}>{fileName}</span>
+              <span className="text-[11px] font-medium text-muted-l dark:text-muted">{(totalBytes / (1024 * 1024)).toFixed(2)} MB</span>
            </div>
         </div>
         <div className="flex items-center gap-2">
@@ -90,7 +90,7 @@ export const ReceiveProgress: React.FC<ReceiveProgressProps> = ({
             <button
               onClick={handleStop}
               aria-label="Stop Receiving"
-              className="relative z-10 cursor-pointer flex items-center gap-1.5 px-3 py-1.5 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 text-red-500 dark:text-red-400 text-xs font-bold rounded-lg transition-colors border border-red-100 dark:border-red-800/50"
+              className="relative z-10 cursor-pointer flex items-center gap-1.5 px-3 py-1.5 bg-amber-warn-l dark:bg-amber-warn/30 hover:bg-amber-warn-l dark:hover:bg-amber-warn/50 text-amber-warn dark:text-amber-warn text-xs font-bold rounded-lg transition-colors border border-amber-warn-l dark:border-amber-warn-l/50"
               title="Stop receiving this file"
             >
               <StopCircle size={14} />
@@ -101,7 +101,7 @@ export const ReceiveProgress: React.FC<ReceiveProgressProps> = ({
             <button
               onClick={onCancel}
               aria-label="Dismiss"
-              className="relative z-10 cursor-pointer p-2 rounded-full transition-colors text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300"
+              className="relative z-10 cursor-pointer p-2 rounded-full transition-colors text-muted hover:bg-raised-l dark:hover:bg-raised hover:text-muted-l dark:hover:text-muted"
               title="Dismiss"
             >
               <XCircle size={16} />
@@ -111,13 +111,13 @@ export const ReceiveProgress: React.FC<ReceiveProgressProps> = ({
       </div>
 
       <div className="space-y-1.5 mt-1">
-        <div className="flex justify-between text-xs font-bold tracking-wide uppercase text-slate-500 dark:text-slate-400">
+        <div className="flex justify-between text-xs font-bold tracking-wide uppercase text-muted-l dark:text-muted">
            <span>{isAborted ? 'Stopped' : isFinished ? 'Downloaded ✓' : 'Receiving'}</span>
-           <span className={isFinished ? 'text-emerald-600 dark:text-emerald-400' : isAborted ? 'text-red-400' : 'text-cyan-600 dark:text-cyan-400'}>{percent.toFixed(1)}%</span>
+           <span className={isFinished ? 'text-signal-600 dark:text-signal-400' : isAborted ? 'text-amber-warn' : 'text-teal-600 dark:text-teal-400'}>{percent.toFixed(1)}%</span>
         </div>
-        <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-700/50 rounded-full overflow-hidden shadow-inner">
+        <div className="h-1.5 w-full bg-raised-l dark:bg-raised/50 rounded-full overflow-hidden shadow-inner">
            <div 
-             className={`h-full transition-all duration-100 ease-linear rounded-full ${isAborted ? 'bg-red-400' : isFinished ? 'bg-emerald-500' : 'bg-cyan-400'}`}
+             className={`h-full transition-all duration-100 ease-linear rounded-full ${isAborted ? 'bg-amber-warn-l' : isFinished ? 'bg-signal-500' : 'bg-teal-400'}`}
              style={{ width: `${percent}%` }}
              role="progressbar"
              aria-valuenow={percent}

@@ -18,7 +18,7 @@ export const PeerList: React.FC<PeerListProps> = ({ peers, isLoading, onPeerSele
     return (
       <div className="flex flex-col items-center justify-center p-8 text-center animate-pulse">
          <Wifi className="w-12 h-12 text-blue-100 dark:text-indigo-900/50 mb-4" />
-         <p className="text-slate-500 dark:text-slate-400 font-medium tracking-wide text-sm">Discovering Local LAN Peers...</p>
+         <p className="text-muted-l dark:text-muted font-medium tracking-wide text-sm">Discovering Local LAN Peers...</p>
       </div>
     );
   }
@@ -28,8 +28,8 @@ export const PeerList: React.FC<PeerListProps> = ({ peers, isLoading, onPeerSele
 
   if (otherPeers.length === 0) {
     return (
-      <div className="p-8 text-center text-slate-500 dark:text-slate-400 font-medium border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/50 dark:bg-slate-900 flex flex-col items-center gap-3">
-         <Wifi className="w-8 h-8 text-slate-300 dark:text-slate-600" />
+      <div className="p-8 text-center text-muted-l dark:text-muted font-medium border-2 border-dashed border-border-l dark:border-border-d rounded-2xl bg-page-white dark:bg-deep-navy flex flex-col items-center gap-3">
+         <Wifi className="w-8 h-8 text-muted dark:text-muted-l" />
          No other devices found on this network.
       </div>
     );
@@ -63,7 +63,7 @@ export const PeerList: React.FC<PeerListProps> = ({ peers, isLoading, onPeerSele
           key={peer.socketId} 
           tabIndex={0}
           role="listitem"
-          className="bg-white dark:bg-slate-800/80 rounded-2xl shadow-sm hover:shadow-md transition-all p-5 flex flex-col gap-4 border border-slate-100 dark:border-slate-700/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 group"
+          className="bg-surface-l dark:bg-surface/80 rounded-2xl shadow-sm hover:shadow-md transition-all p-5 flex flex-col gap-4 border border-border-l dark:border-border-d/50 focus:outline-none focus:ring-2 focus:ring-teal-500 group"
           onKeyDown={(e) => {
              if (e.key === 'Enter' || e.key === ' ') {
                e.preventDefault();
@@ -72,28 +72,28 @@ export const PeerList: React.FC<PeerListProps> = ({ peers, isLoading, onPeerSele
           }}
         >
           <div className="flex justify-between items-start">
-            <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 break-all">{peer.deviceId}</h3>
+            <h3 className="font-bold text-base text-foreground-l dark:text-foreground break-all">{peer.deviceId}</h3>
             <div className="flex flex-col items-end shrink-0 ml-2">
-              <span className="flex items-center text-emerald-500 dark:text-emerald-400 font-bold text-xs gap-1 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-100 dark:border-emerald-500/20 shadow-sm" aria-label="Online status">
-                <span className="w-1.5 h-1.5 bg-emerald-500 dark:bg-emerald-400 rounded-full animate-pulse mr-0.5 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
+              <span className="flex items-center text-signal-500 dark:text-signal-400 font-bold text-xs gap-1 bg-signal-50 dark:bg-signal-500/10 px-2 py-0.5 rounded-md border border-emerald-100 dark:border-emerald-500/20 shadow-sm" aria-label="Online status">
+                <span className="w-1.5 h-1.5 bg-signal-500 dark:bg-signal-400 rounded-full animate-pulse mr-0.5 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
                 ONLINE
               </span>
             </div>
           </div>
           
-          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 grid grid-cols-1 gap-2.5 bg-slate-50/50 dark:bg-slate-900/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+          <div className="text-xs font-semibold text-muted-l dark:text-muted grid grid-cols-1 gap-2.5 bg-page-white dark:bg-deep-navy/50 p-3 rounded-xl border border-border-l dark:border-border-d">
             <span className="flex items-center gap-2">
-               <User className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" aria-label="Device" />
+               <User className="w-3.5 h-3.5 text-muted dark:text-muted-l" aria-label="Device" />
                {peer.deviceId}
             </span>
              <span className="flex items-center gap-2">
-               <Wifi className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" aria-label="Signal Strength" />
+               <Wifi className="w-3.5 h-3.5 text-muted dark:text-muted-l" aria-label="Signal Strength" />
                Secure Sync Link
             </span>
           </div>
           
           <button 
-             className={`mt-1 py-2 px-4 rounded-xl text-sm font-bold transition-all focus:ring-2 focus:ring-offset-1 focus:outline-none focus:ring-indigo-500 flex items-center justify-center gap-2 ${pendingPeerSocketId === peer.socketId ? 'bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-wait' : activePeerSocketId === peer.socketId ? 'bg-emerald-500 text-white hover:bg-emerald-600 shadow-md shadow-emerald-500/20' : 'bg-indigo-50 dark:bg-indigo-900/40 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-500 text-indigo-600 dark:text-indigo-400 cursor-pointer border border-indigo-100 dark:border-indigo-800/50 shadow-sm hover:shadow-indigo-500/20'}`}
+             className={`mt-1 py-2 px-4 rounded-xl text-sm font-bold transition-all focus:ring-2 focus:ring-offset-1 focus:outline-none focus:ring-teal-500 flex items-center justify-center gap-2 ${pendingPeerSocketId === peer.socketId ? 'bg-raised-l dark:bg-raised text-muted dark:text-muted-l cursor-wait' : activePeerSocketId === peer.socketId ? 'bg-signal-500 text-foreground hover:bg-signal-600 shadow-md shadow-signal-500/20' : 'bg-teal-50 dark:bg-teal-d900/40 hover:bg-teal-600 hover:text-foreground dark:hover:bg-teal-500 text-teal-600 dark:text-teal-400 cursor-pointer border border-teal-100 dark:border-indigo-800/50 shadow-sm hover:shadow-teal-500/20'}`}
              onClick={(e) => { e.stopPropagation(); handleConnect(peer); }}
              aria-busy={pendingPeerSocketId === peer.socketId}
           >

@@ -2,9 +2,60 @@
 @custom-variant dark (&:is(.dark *));
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-base-black: #040d18;
+  --color-deep-navy: #0a0f1c;
+  --color-surface: #0f1826;
+  --color-raised: #141f30;
+  --color-border-d: #1e2d47;
+  --color-muted: #8ab4d4;
+  --color-foreground: #e2f0ff;
+
+  --color-page-white: #f4f7fd;
+  --color-surface-l: #ffffff;
+  --color-raised-l: #eef3fb;
+  --color-border-l: #dae4f5;
+  --color-muted-l: #4a6080;
+  --color-foreground-l: #0f1826;
+
+  --color-teal-50: #e0f7f4;
+  --color-teal-100: #b2ece8;
+  --color-teal-200: #7addd8;
+  --color-teal-300: #3dc9c3;
+  --color-teal-400: #009490;
+  --color-teal-500: #006d6a;
+  --color-teal-600: #004d4b;
+  --color-teal-700: #003030;
+  --color-teal-d300: #0ff0c0;
+  --color-teal-d400: #00d4ce;
+  --color-teal-d500: #00bab5;
+  --color-teal-d600: #009490;
+  --color-teal-d700: #006d6a;
+  --color-teal-d800: #005252;
+  --color-teal-d900: #003d3d;
+
+  --color-signal-50: #e5fff0;
+  --color-signal-100: #b3f7d0;
+  --color-signal-200: #7aecb0;
+  --color-signal-300: #40de88;
+  --color-signal-400: #00c466;
+  --color-signal-500: #00a855;
+  --color-signal-600: #007a3d;
+  --color-signal-700: #004d25;
+  --color-signal-d300: #00e87a;
+  --color-signal-d400: #00c466;
+  --color-signal-d500: #00a855;
+  --color-signal-d600: #008040;
+  --color-signal-d700: #006430;
+  --color-signal-d800: #004a1e;
+
+  --color-amber-warn: #f59e0b;
+  --color-amber-warn-l: #d97706;
+}
+
 @layer utilities {
   .glass-panel {
-    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-white/20 dark:border-slate-800/50;
+    @apply bg-surface-l/70 dark:bg-deep-navy/70 backdrop-blur-xl border-b border-border-l/50 dark:border-border-d/50;
   }
 }
 
@@ -19,9 +70,9 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-200 dark:bg-slate-800 rounded-full;
+  @apply bg-border-l dark:bg-border-d rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-300 dark:bg-slate-700;
+  @apply bg-muted-l dark:bg-muted;
 }

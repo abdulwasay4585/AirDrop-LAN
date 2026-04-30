@@ -1,0 +1,19 @@
+{
+  "name": "p2p-file-transfer",
+  "version": "1.0.0",
+  "private": true,
+    "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint",
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "husky": "^9.0.11",
+    "typescript": "^5.4.0"
+  }
+}

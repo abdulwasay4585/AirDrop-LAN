@@ -1,0 +1,49 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DB_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Plan {
+  FREE
+  PREMIUM
+}
+
+model User {
+  id                   String                 @id @default(uuid())
+  email                String                 @unique
+  passwordHash         String
+  plan                 Plan                   @default(FREE)
+  stripeCustomerId     String?                @unique
+  stripeSubscriptionId String?                @unique
+  planExpiresAt        DateTime?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  refreshTokens        RefreshToken[]
+  SubscriptionAuditLog SubscriptionAuditLog[]
+}
+
+model SubscriptionAuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  oldPlan   String
+  newPlan   String
+  source    String   // 'WEBHOOK' | 'CRON'
+  timestamp DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RefreshToken {
+  id              String   @id @default(uuid())
+  token           String   @unique
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isRevoked       Boolean  @default(false)
+  expiresAt       DateTime
+  replacedByToken String?
+  createdAt       DateTime @default(now())
+}

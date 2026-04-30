@@ -353,7 +353,7 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="w-full py-6 mt-auto border-t border-border-l dark:border-border-d text-center relative z-20">
+      <footer className="glass-panel w-full py-4 mt-auto border-t border-border-l dark:border-border-d text-center relative z-20">
         <p className="text-sm font-medium text-muted-l dark:text-muted">
           Made by <a href="https://awak.epizy.com/" target="_blank" rel="noopener noreferrer" className="text-teal-600 dark:text-teal-400 hover:text-teal-500 hover:underline transition-all">Abdul Wasay</a> with ❤️
         </p>
